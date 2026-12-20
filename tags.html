@@ -1,0 +1,31 @@
+---
+title: Tags
+permalink: /tags/
+layout: default
+---
+{% assign tag_groups = site.tags | sort %}
+<section class="archive" aria-labelledby="tags-heading">
+  <h1 class="section-heading" id="tags-heading">Tags</h1>
+  {% if tag_groups.size > 0 %}
+  <ul class="tag-index" aria-label="All tags">
+    {% for tag in tag_groups %}
+      <li><a href="#tag-{{ forloop.index }}">{{ tag[0] | escape }} <span class="tag-count">{{ tag[1].size }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% for tag in tag_groups %}
+  <section class="tag-group" id="tag-{{ forloop.index }}" aria-labelledby="tag-name-{{ forloop.index }}">
+    <h2 class="tag-name" id="tag-name-{{ forloop.index }}">{{ tag[0] | escape }}</h2>
+    <ul class="tag-posts">
+      {% for post in tag[1] %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %d, %Y' }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+  {% else %}
+  <p>No tags yet.</p>
+  {% endif %}
+</section>

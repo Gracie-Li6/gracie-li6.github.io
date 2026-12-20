@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --paper: #DCE2D6;
+  --ink: #202615;
+  --rule: #a2aa96;
+  --serif: 'Bodoni Moda', 'Source Han Serif SC', '思源宋体', 'Noto Serif SC', Georgia, 'Songti SC', SimSun, serif;
+  --article-serif: 'Newsreader', 'Source Han Serif SC', '思源宋体', 'Noto Serif SC', Georgia, 'Songti SC', SimSun, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.65; font-optical-sizing: auto; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+.site { width: min(87%, 1080px); margin-inline: auto; padding: clamp(50px, 8.5vw, 112px) 0 100px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding-bottom: clamp(27px, 4.7vw, 53px); border-bottom: 1px solid var(--rule); }
+.wordmark { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(52px, 8.3vw, 99px); letter-spacing: -.05em; line-height: 1.05; }
+.wordmark:hover { text-decoration: none; }
+nav { display: flex; align-items: center; gap: clamp(22px, 4vw, 62px); font-size: clamp(20px, 2.75vw, 35px); line-height: 1.2; }
+.intro { margin: clamp(65px, 10.4vw, 122px) 0 clamp(80px, 11vw, 128px); font-size: clamp(23px, 3.75vw, 44px); font-weight: 400; line-height: 1.75; letter-spacing: .045em; }
+.section-heading { display: flex; align-items: center; gap: clamp(20px, 3vw, 36px); font-size: clamp(19px, 2.4vw, 30px); letter-spacing: .24em; font-weight: 400; text-transform: uppercase; margin: 0 0 clamp(42px, 6.5vw, 78px); line-height: 1.3; }
+.section-heading::after { content: ''; height: 1px; background: var(--rule); flex: 1; }
+.date-group { display: grid; grid-template-columns: minmax(0, 24%) minmax(0, 1fr); margin: 0 0 52px; }
+.post-date { font-size: clamp(18px, 2.55vw, 30px); padding-top: 9px; padding-right: 12px; white-space: nowrap; }
+.post-entries { border-left: 1px solid var(--rule); padding: 3px 0 14px clamp(23px, 4.2vw, 53px); }
+.post-entry + .post-entry { margin-top: clamp(48px, 8.5vw, 100px); }
+.post-entry, .post-article .article-heading h1, .post-article .article-deck, .post-article .prose, .tag-posts a { font-family: var(--article-serif); }
+.post-entry h2 { font-size: clamp(28px, 4.4vw, 55px); line-height: 1.16; font-weight: 700; margin: 0 0 15px; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.post-entry p { font-size: clamp(21px, 3vw, 36px); line-height: 1.48; margin: 0; }
+.post-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 14px 0 0; font-family: var(--serif); font-size: clamp(15px, 1.65vw, 19px); line-height: 1.4; }
+.post-tags a { border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.archive { padding-top: clamp(60px, 10vw, 112px); }
+.tag-index { display: flex; flex-wrap: wrap; gap: 12px 30px; list-style: none; padding: 0 0 32px; margin: 0 0 28px; border-bottom: 1px solid var(--rule); font-size: clamp(23px, 2.8vw, 32px); }
+.tag-count { font-size: .65em; vertical-align: super; margin-left: .2em; }
+.tag-group { margin: 48px 0 0; scroll-margin-top: 25px; }
+.tag-name { font-size: clamp(28px, 3.2vw, 38px); font-weight: 600; line-height: 1.3; margin: 0 0 18px; }
+.tag-posts { list-style: none; padding: 5px 0 5px 24px; margin: 0; border-left: 1px solid var(--rule); }
+.tag-posts li { display: grid; grid-template-columns: minmax(0, 155px) minmax(0, 1fr); align-items: baseline; gap: 10px 24px; padding: 7px 0; }
+.tag-posts time { font-size: 19px; }
+.tag-posts a { font-size: clamp(24px, 3vw, 33px); line-height: 1.3; overflow-wrap: anywhere; }
+.article { max-width: 760px; margin: clamp(56px, 9vw, 106px) auto 0; }
+.back { display: inline-block; font-size: 18px; margin-bottom: 40px; }
+.article-heading { margin-bottom: 50px; }
+.article-heading time { font-size: 19px; }
+.article h1 { font-size: clamp(40px, 6vw, 65px); line-height: 1.18; letter-spacing: -.025em; font-weight: 600; margin: 14px 0 24px; }
+.article-deck { font-size: clamp(22px, 3vw, 30px); line-height: 1.45; }
+.prose, .article > p { font-size: clamp(19px, 2.4vw, 24px); line-height: 1.85; overflow-wrap: break-word; }
+.prose h2, .prose h3 { line-height: 1.3; font-weight: 600; margin-top: 1.8em; }
+.prose a { text-decoration: underline; text-underline-offset: .15em; }
+.prose img { max-width: 100%; height: auto; }
+.prose blockquote { margin-inline: 0; padding-left: 1.2em; border-left: 1px solid var(--rule); }
+.prose pre { padding: 1em; overflow-x: auto; border: 1px solid var(--rule); }
+.article-tags { flex-wrap: wrap; justify-content: flex-start; gap: 12px 24px; padding-top: 20px; margin-top: 44px; border-top: 1px solid var(--rule); font-size: 19px; }
+@media (max-width: 640px) {
+  .site { width: 88%; padding: 36px 0 70px; }
+  .masthead { gap: 18px; flex-wrap: wrap; padding-bottom: 25px; }
+  .wordmark { font-size: 56px; }
+  nav { gap: 24px; font-size: 22px; }
+  .intro { margin: 58px 0 70px; letter-spacing: .02em; }
+  .date-group { grid-template-columns: 1fr; gap: 18px; }
+  .post-date { padding-top: 0; }
+  .post-entries { padding: 0 0 4px 20px; }
+  .post-entry + .post-entry { margin-top: 38px; }
+  .post-entry h2 { font-size: 32px; }
+  .post-entry p { font-size: 23px; }
+  .tag-posts li { grid-template-columns: 1fr; gap: 4px; padding: 9px 0; }
+  .tag-posts time { font-size: 16px; }
+}
+@media (max-width: 340px) { nav { gap: 16px; } }
