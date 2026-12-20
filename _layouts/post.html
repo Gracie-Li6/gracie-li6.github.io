@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article class="article post-article">
+  <a class="back" href="{{ '/posts/' | relative_url }}">← All posts</a>
+  <header class="article-heading">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %d, %Y' }}</time>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article-deck">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% if page.tags.size > 0 %}
+  {% assign tag_groups = site.tags | sort %}
+  <nav class="article-tags" aria-label="Article tags">
+    {% for tag in tag_groups %}
+      {% if page.tags contains tag[0] %}
+      <a href="{{ '/tags/' | relative_url }}#tag-{{ forloop.index }}">{{ tag[0] | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  {% endif %}
+</article>

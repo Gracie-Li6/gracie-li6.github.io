@@ -1,0 +1,25 @@
+{% assign groups = site.posts | group_by_exp: 'post', 'post.date | date: "%Y-%m-%d"' %}
+{% assign tag_groups = site.tags | sort %}
+{% for group in groups %}
+<section class="date-group" aria-label="{{ group.items.first.date | date: '%B %d, %Y' }}">
+  <time class="post-date" datetime="{{ group.name }}">{{ group.items.first.date | date: '%b %d, %Y' }}</time>
+  <div class="post-entries">
+    {% for post in group.items %}
+    <article class="post-entry">
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      {% if post.tags.size > 0 %}
+      <ul class="post-tags" aria-label="Article tags">
+        {% for tag in tag_groups %}
+          {% if post.tags contains tag[0] %}
+          <li><a href="{{ '/tags/' | relative_url }}#tag-{{ forloop.index }}">{{ tag[0] | escape }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% if site.posts.size == 0 %}<p>No posts yet.</p>{% endif %}
